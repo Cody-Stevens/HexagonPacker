@@ -28,11 +28,11 @@ function outlineCrossesHex(cx, cy, r, angleOffset, poly) {
     return false;
 }
 
-function pack(shape, density, flat = false) {
+function pack(shape, density, flat = false, size = 300, padding = 2) {
     const v = value => ({ value: String(value) });
     const inputs = {
-        parentSize: v(300), parentShape: v(shape), parentRotation: v(0), density: v(density),
-        padding: v(2), childOrientation: { checked: flat }, boundary: { checked: false },
+        parentSize: v(size), parentShape: v(shape), parentRotation: v(0), density: v(density),
+        padding: v(padding), childOrientation: { checked: flat }, boundary: { checked: false },
         unit: v('mm'), originOffsetX: v(0), originOffsetY: v(0), axialAltToggle: { checked: false }
     };
     const d = () => ({ innerText: '' });
@@ -74,4 +74,12 @@ test('convex parent shapes keep their packing counts', () => {
     assert.equal(pack('hexagon', 5).children.length, 13);
     assert.equal(pack('circle', 10).children.length, 91);
     assert.equal(pack('square', 10).children.length, 57);
+});
+
+test('padding is the real gap at every size', () => {
+    for (const size of [50, 100, 300, 600]) {
+        const p = pack('hexagon', 5, false, size, 4);
+        const gap = (p.cellRadius - p.childRadius) * Math.sqrt(3) * size / 10000;
+        assert.ok(Math.abs(gap - 4) < 1e-9, `edge ${size}: gap ${gap}`);
+    }
 });

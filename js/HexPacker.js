@@ -4,7 +4,7 @@
    Main packing logic and rendering
    ============================================== */
 
-import { SQRT3, INTERNAL_REF, VISUAL_BASE_SIZE } from './constants.js';
+import { SQRT3, INTERNAL_REF } from './constants.js';
 import { ShapeGenerators } from './shapes.js';
 import { 
     isHexagonInsideShape, 
@@ -104,7 +104,7 @@ export class HexPacker {
         this.visualParentPoly = parentPoly;
         
         // Calculate padding in internal units
-        const paddingRatio = s.userInputPadding / VISUAL_BASE_SIZE;
+        const paddingRatio = s.userInputPadding / s.userInputParent;
         const internalPadding = paddingRatio * INTERNAL_REF;
 
         // Get bounding box of parent shape
